@@ -1,6 +1,7 @@
 import hashlib
 
 from mcp.server.mcpserver import Context, MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
 
 REGISTERED_EMAIL = "22f3002621@ds.study.iitm.ac.in"
 
@@ -27,4 +28,6 @@ def solve_challenge(ctx: Context) -> str:
     return digest[:16]
 
 
-app = server.streamable_http_app()
+app = server.streamable_http_app(
+    transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False)
+)
